@@ -992,3 +992,43 @@ footer {
     font-size: 11px;
   }
 }
+
+footer.wrap {
+  height: auto;
+  min-height: 98px;
+  padding-block: 24px;
+  flex-wrap: wrap;
+  gap: 12px 26px;
+}
+footer > span { margin-right: auto; }
+footer a { padding-block: 8px; }
+.legal {
+  display: none;
+  margin-inline: auto;
+  width: min(87%, 720px);
+  padding-block: 48px 80px;
+  font-size: 17px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.legal:target { display: block; }
+.legal h2, .legal h3 {
+  margin: 1.6em 0 .45em;
+  font-size: 1.25em;
+  line-height: 1.15;
+  letter-spacing: -.025em;
+  color: var(--lilac);
+}
+.legal h2 {
+  font-size: clamp(1.45rem, 6vw, 3rem);
+  color: var(--paper);
+  hyphens: auto;
+}
+.legal p + p { margin-top: 1em; }
+.legal a { text-decoration: underline; text-underline-offset: .2em; }
+.legal .objection { padding: 1em; border-left: 3px solid var(--lilac); background: #6d28d921; }
+.legal .return { display: inline-block; margin-top: 2em; }
+@media (max-width: 600px) {
+  footer > span { width: 100%; }
+  footer.wrap { justify-content: start; gap: 6px 18px; }
+}
