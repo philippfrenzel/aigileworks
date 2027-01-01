@@ -1,128 +1,129 @@
-import { animate, stagger } from 'animejs';
+import { animate } from 'animejs';
+import { createLoop } from './loop.js';
 import './style.css';
+import { initRoute } from './route.js';
 
-const german = {
-  navExpertise: 'Was wir tun',
-  navApproach: 'So arbeiten wir',
-  navAbout: 'Über uns',
-  navContact: 'Kontakt',
-  heroEyebrow: 'AI ENGINEERING FÜR DAS, WAS KOMMT',
-  heroTitle1: 'Intelligenz, die',
-  heroTitle2: 'für Sie arbeitet.',
-  heroDescription: 'Von ambitionierten Ideen zu intelligenten Lösungen. Wir entwickeln KI, die Ihrem Unternehmen hilft, bessere Entscheidungen zu treffen und mit Zuversicht voranzugehen.',
-  heroCta: 'Unsere Leistungen',
-  heroSecondary: 'Unser Ansatz',
-  heroBottom1: 'EIN BISSCHEN MENSCHLICHER.',
-  heroBottom2: 'VIEL MEHR MÖGLICHKEITEN.',
-  scroll: 'SCROLLEN & ENTDECKEN',
-  introNumber: '01 / DIE IDEE',
-  introKicker: 'EIN BESSERER WEG NACH VORN',
-  introTitle1: 'Große Möglichkeiten.',
-  introTitle2: 'Praktisch gemacht.',
-  introLead: 'KI ist nicht das Ziel. Sie bringt uns gemeinsam weiter.',
-  introBody: 'Wir glauben, dass die beste Technologie menschliches Wissen nicht ersetzt, sondern erweitert. Aigileworks verbindet Strategie, Engineering und eine gesunde Portion Neugier, um KI für Ihr Unternehmen wirklich nutzbar zu machen.',
-  introLink: 'Lernen Sie uns kennen',
-  expertiseNumber: '02 / EXPERTISE',
-  expertiseKicker: 'WAS WIR MITBRINGEN',
-  expertiseTitle1: 'Gute Ideen verdienen',
-  expertiseTitle2: 'eine starke Umsetzung.',
-  expertiseDescription: 'Ob Sie noch am Anfang stehen oder bereit sind loszulegen: Wir machen aus dem Potenzial von KI echten Fortschritt im Alltag.',
-  service1Title: 'AI Engineering',
-  service1Body: 'Vom ersten Prototyp bis zum produktionsreifen System: Wir entwickeln KI-Lösungen, die zu Ihrem Unternehmen und seinen Abläufen passen.',
-  service1Tag1: 'INDIVIDUELLE KI',
-  service1Tag2: 'VON DER IDEE ZUR WIRKUNG',
-  service2Title: 'Intelligente Entscheidungen',
-  service2Body: 'Wir entwickeln teilautonome und autonome Entscheidungssysteme, die komplexe Prozesse klarer und konsistenter machen – mit menschlicher Kontrolle.',
-  service2Tag1: 'VERSICHERUNGEN',
-  service2Tag2: 'FINANZEN',
-  service3Title: 'KI-Beratung',
-  service3Body: 'Keine Schlagworte, sondern ein klarer Weg nach vorn. Wir helfen kleinen und mittleren Unternehmen, die richtigen Chancen zu finden und KI einzusetzen.',
-  service3Tag1: 'STRATEGIE',
-  service3Tag2: 'FÜR DEN MITTELSTAND',
-  approachNumber: '03 / UNSER ANSATZ',
-  approachKicker: 'BEWUSST EIN BISSCHEN ANDERS',
-  approachTitle1: 'Weniger künstlich.',
-  approachTitle2: 'Mehr intelligent.',
-  approachDescription: 'Die Zukunft entsteht nicht allein durch Technologie. Sie beginnt mit den richtigen Fragen, partnerschaftlicher Zusammenarbeit und einem klaren Ziel.',
-  approachCta: 'Lassen Sie uns etwas bewegen',
-  step1Title: 'Erst verstehen.',
-  step1Body: 'Wir hören zu, stellen Fragen und lernen die eigentliche Herausforderung kennen.',
-  step2Title: 'Mit Sinn entwickeln.',
-  step2Body: 'Gemeinsam gestalten wir die passende Lösung – praxisnah, verantwortungsvoll und auf Sie zugeschnitten.',
-  step3Title: 'Gemeinsam weiterdenken.',
-  step3Body: 'Wir lernen, verbessern und helfen Ihrer Lösung, echten Mehrwert im Alltag zu schaffen.',
-  contactKicker: 'HIER BEGINNT ETWAS GUTES',
-  contactTitle1: 'Eine Herausforderung?',
-  contactTitle2: 'Gehen wir sie an.',
-  contactBody: 'Eine große Idee, eine kleine Frage oder etwas dazwischen. Wir freuen uns darauf, von Ihnen zu hören.',
-  contactCta: 'Gespräch beginnen',
-  footerTagline: 'Durchdachte KI. Echte Wirkung.',
-  backToTop: 'Zurück nach oben',
-  footerNote: 'FÜR EINE MENSCHLICHERE ZUKUNFT',
-};
-
-const translatedElements = document.querySelectorAll('[data-i18n]');
-const english = Object.fromEntries([...translatedElements].map((element) => [element.dataset.i18n, element.textContent]));
-const languageButtons = document.querySelectorAll('[data-language]');
-
-function setLanguage(language) {
-  const translations = language === 'de' ? german : english;
-  document.documentElement.lang = language;
-  translatedElements.forEach((element) => {
-    element.textContent = translations[element.dataset.i18n];
-  });
-  languageButtons.forEach((button) => {
-    const active = button.dataset.language === language;
-    button.classList.toggle('active', active);
-    button.setAttribute('aria-pressed', String(active));
-  });
-  document.title = language === 'de'
-    ? 'Aigileworks — KI, die Unternehmen voranbringt'
-    : 'Aigileworks — AI that moves business forward';
-}
-
-languageButtons.forEach((button) => {
-  button.addEventListener('click', () => setLanguage(button.dataset.language));
-});
+const nav = document.querySelector('nav');
+const menu = document.querySelector('.menu');
+const languages = document.querySelectorAll('.languages button');
+const copy = [...document.querySelectorAll('[data-en]')];
+const stages = [...document.querySelectorAll('.stages button')];
+const glyphs = document.querySelectorAll('.glyph');
+const rotor = document.querySelector('.rotor');
+const story = document.querySelector('.story');
+const hero = document.querySelector('.hero');
+const motion = matchMedia('(prefers-reduced-motion: reduce)');
+let active = -1;
 
 document.querySelector('#year').textContent = new Date().getFullYear();
-
-const progress = document.querySelector('.page-progress');
-function updateProgress() {
-  const scrollable = document.documentElement.scrollHeight - window.innerHeight;
-  progress.style.width = `${scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0}%`;
-}
-window.addEventListener('scroll', updateProgress, { passive: true });
-window.addEventListener('resize', updateProgress);
-updateProgress();
-
-if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  animate('.hero-reveal', {
-    opacity: [0, 1],
-    translateY: [24, 0],
-    duration: 800,
-    delay: stagger(110),
-    ease: 'out(3)',
-  });
-  animate('.art-core', {
-    scale: [0.85, 1],
-    opacity: [0, 1],
-    duration: 1400,
-    ease: 'out(3)',
-  });
-
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        animate(entry.target, {
-          opacity: [0, 1],
-          translateY: [28, 0],
-          duration: 750,
-          ease: 'out(3)',
-        });
-        observer.unobserve(entry.target);
-      }
+copy.forEach((el) => {
+  el.dataset.de = el.textContent;
+});
+languages.forEach((button) =>
+  button.addEventListener('click', () => {
+    const german = button.lang === 'de';
+    document.documentElement.lang = button.lang;
+    document.title = german
+      ? 'Aigileworks — KI im Arbeitsalltag'
+      : 'Aigileworks — AI at work';
+    languages.forEach((el) => el.setAttribute('aria-pressed', String(el === button)));
+    copy.forEach((el) => {
+      el.textContent = el.dataset[button.lang];
     });
-  }, { threshold: 0.12 });
-  document.querySelectorAll('.reveal').forEach((element) => observer.observe(element));
+    menu.setAttribute('aria-label', german ? 'Menü' : 'Menu');
+    measure();
+  }),
+);
+
+function toggleMenu(open) {
+  nav.classList.toggle('open', open);
+  menu.setAttribute('aria-expanded', String(open));
 }
+menu.addEventListener('click', () => {
+  const open = !nav.classList.contains('open');
+  toggleMenu(open);
+  if (open) nav.querySelector('a').focus();
+});
+document.addEventListener('click', (event) => {
+  if (!menu.contains(event.target)) toggleMenu(false);
+});
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && nav.classList.contains('open')) {
+    toggleMenu(false);
+    menu.focus();
+  }
+});
+
+const canvas = document.querySelector('canvas');
+const colors = ['#ffb57e', '#68eeff', '#ff90b2', '#85ffd4', '#ffda64'];
+const last = stages.length - 1;
+// Seek a paused Anime.js animation, never start a clock or intercept wheel gestures.
+const dial = animate(rotor, { rotate: [0, 360], duration: last * 1000, ease: 'linear', autoplay: false });
+let paint;
+let previous = -1;
+let start = 0;
+let distance = 0;
+let frame = 0;
+let width = 0;
+
+function render(progress) {
+  const index = Math.round(progress);
+  if (active !== index) {
+    active = index;
+    story.style.setProperty('--signal', colors[index]);
+    stages.forEach((button, i) => {
+      button.setAttribute('aria-pressed', String(index === i));
+      glyphs[i].classList.toggle('active', index === i);
+    });
+  }
+  if (previous === progress) return;
+  previous = progress;
+  dial.seek(progress * 1000);
+  paint(progress);
+}
+
+function syncScroll() {
+  frame = 0;
+  if (!distance) return;
+  render(Math.max(0, Math.min(last, ((scrollY - start) * last) / distance)));
+}
+
+function measure() {
+  if (width !== canvas.clientWidth) {
+    width = canvas.clientWidth;
+    paint = createLoop(canvas);
+    previous = -1;
+  }
+  // On phones the introduction scrolls away before the diagram pins.
+  const spare = innerHeight - hero.offsetHeight;
+  const pin = Math.min(spare < 0 ? spare : spare / 2, story.offsetTop);
+  const fits =
+    hero.offsetHeight - (canvas.getBoundingClientRect().top - hero.getBoundingClientRect().top) <=
+    innerHeight;
+  story.classList.toggle('guided', !motion.matches && fits);
+  hero.style.setProperty('--pin', pin + 'px');
+  start = story.getBoundingClientRect().top + scrollY - pin;
+  distance = story.offsetHeight - hero.offsetHeight;
+  if (distance) syncScroll();
+  else render(active < 0 ? 0 : active);
+}
+
+stages.forEach((button, index) =>
+  button.addEventListener('click', () => {
+    if (!distance) render(index);
+    else window.scrollTo({ top: start + (distance * index) / last, behavior: 'smooth' });
+  }),
+);
+window.addEventListener(
+  'scroll',
+  () => {
+    if (distance && !frame) frame = requestAnimationFrame(syncScroll);
+  },
+  { passive: true },
+);
+window.addEventListener('resize', measure);
+motion.addEventListener('change', measure);
+new ResizeObserver(measure).observe(hero);
+measure();
+
+initRoute(motion);
