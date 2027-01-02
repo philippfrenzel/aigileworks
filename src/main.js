@@ -23,6 +23,7 @@ languages.forEach((button) =>
   button.addEventListener('click', () => {
     const german = button.lang === 'de';
     document.documentElement.lang = button.lang;
+    document.querySelectorAll(".project").forEach(link => { link.search = german ? "" : "?lang=en"; });
     document.title = german
       ? 'Aigileworks — KI im Arbeitsalltag'
       : 'Aigileworks — AI at work';
@@ -127,3 +128,36 @@ new ResizeObserver(measure).observe(hero);
 measure();
 
 initRoute(motion);
+
+// One scroll position drives both boundaries of the development phase.
+const bands = document.querySelector('.bands.current');
+const ribbons = document.querySelectorAll('.flow path');
+function drawRibbons() {
+  const x = parseFloat(bands.style.getPropertyValue('--edge')) * 10;
+  const bounds = [0, x, 1000 - x, 1000];
+  const top = [0, 160, 840, 1000];
+  ribbons.forEach((path, i) => {
+    const a = top[i], b = top[i + 1], c = bounds[i + 1], d = bounds[i];
+    path.setAttribute('d', `M${a} 0H${b}C${b} 50 ${c} 50 ${c} 100H${d}C${d} 50 ${a} 50 ${a} 0Z`);
+  });
+}
+const shift = animate(bands, {
+  '--edge': ['16%', '40%'],
+  duration: 1000,
+  ease: 'inOutQuad',
+  autoplay: false,
+});
+function updateCycle() {
+  const rect = bands.getBoundingClientRect();
+  if (rect.top > innerHeight + 200 || rect.bottom < -200) return;
+  const y = rect.top / innerHeight;
+  shift.seek(motion.matches ? 1000 : 1000 * Math.max(0, Math.min(1, (0.89 - y) / 0.5)));
+  drawRibbons();
+}
+window.addEventListener('scroll', updateCycle, { passive: true });
+window.addEventListener('resize', updateCycle);
+motion.addEventListener('change', updateCycle);
+updateCycle();
+if (new URLSearchParams(location.search).get('lang') === 'en') {
+  document.querySelector('.languages [lang=en]').click();
+}
