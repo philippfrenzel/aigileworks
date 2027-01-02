@@ -19,6 +19,7 @@
       <a href="#what-we-do" data-en="Services">Leistungen</a>
       <a href="#example" data-en="Example">Praxisbeispiel</a>
       <a href="#how-we-work" data-en="How we work">So arbeiten wir</a>
+      <a href="#betrieb" data-en="Operations">Betrieb</a>
       <a href="#projects" data-en="Projects">Projekte</a>
       <a href="#about" data-en="About">Über uns</a>
     </nav>
@@ -36,7 +37,7 @@
       <div class="intro">
         <div class="kicker"><span class="spark" aria-hidden="true">✳</span> <span data-en="AI at work">KI im Arbeitsalltag</span></div>
         <h1><span data-en="AI that knows">KI, die weiss,</span> <em data-en="when to ask.">wann sie fragt.</em></h1>
-        <p data-en="We build AI for insurance and finance teams. It reviews documents, flags missing information and brings the decision back to you.">Wir entwickeln KI für Versicherungen und Finanzunternehmen. Sie prüft Unterlagen und zeigt Lücken auf. Ihr Team entscheidet.</p>
+        <p data-en="We build AI for insurance and finance teams. It flags missing information. Your team decides. Together we plan how work will continue if the AI goes offline.">Wir entwickeln KI für Versicherungen und Finanzunternehmen. Sie zeigt Lücken auf. Ihr Team entscheidet. Wie die Arbeit bei einem Ausfall weitergeht, planen wir von Anfang an mit.</p>
         <div class="links">
           <a class="button" href="#contact"><span data-en="Discuss a project">Projekt besprechen</span><svg><use href="#arrow"/></svg></a>
           <a class="more" href="#what-we-do"><span data-en="Our services">Leistungen</span><svg><use href="#down"/></svg></a>
@@ -188,12 +189,43 @@
       <ol>
         <li><h3 data-en="Walk through a case">Einen Fall durchspielen</h3><p data-en="We follow a case with the people who handle it. Which details do they keep looking up? Where do they need to ask for clarification? We choose one of those tasks for the first trial.">Wir gehen mit den Menschen, die den Fall bearbeiten, jeden Schritt durch. Welche Angaben suchen sie immer wieder? Wo müssen sie nachfragen? Daraus wählen wir eine Aufgabe für den ersten Test aus.</p></li>
         <li><h3 data-en="Test it together">Gemeinsam testen</h3><p data-en="Your specialists and the AI review the same cases. When they disagree, we look for the cause. Was a document missing, was the rule unclear or did the AI overlook a clue?">Ihre Fachleute und die KI prüfen dieselben Fälle. Bei unterschiedlichen Ergebnissen suchen wir nach dem Grund. Fehlt ein Beleg, ist die Regel unklar oder hat die KI einen Hinweis übersehen?</p></li>
+        <li><h3 data-en="Rehearse the handover">Den Betrieb vorbereiten</h3><p data-en="Before launch, we agree who can see each claim, who receives alerts and who can pause automation. Then we switch the AI off in a test and let your team finish a claim.">Vor dem Start klären wir, wer welche Fälle sehen darf, wer eine Warnung erhält und wer die Automatik stoppen kann. Dann schalten wir die KI im Test ab und lassen Ihr Team einen Fall zu Ende bearbeiten.</p></li>
         <li><h3 data-en="Improving day to day">Im Alltag verbessern</h3><p data-en="Which suggestions does your team correct most often? We check those cases again after each change to see whether we’ve solved the problem.">Welche Vorschläge korrigiert Ihr Team besonders oft? Diese Fälle prüfen wir nach jeder Änderung erneut. So sehen wir, ob das Problem behoben ist.</p></li>
       </ol>
     </section>
+    <section id="betrieb" class="wrap" aria-labelledby="run-title">
+      <div class="kicker" data-en="04 / Operations">04 / Betrieb</div>
+      <h2 id="run-title"><span data-en="What happens when">Was passiert, wenn</span> <em data-en="something goes wrong?">etwas schiefläuft?</em></h2>
+      <p data-en="Stable, secure operations start with a plan for exceptions. Try three scenarios to see how a claims team can keep working.">Damit die Lösung stabil und sicher läuft, planen wir mit Ihrem Team auch für den Ernstfall. Spielen Sie durch, wie ein Schadenteam in drei Situationen weiterarbeiten kann.</p>
+      <div class="incidents">
+        <div class="choices" role="group" aria-labelledby="scenario-label">
+          <strong id="scenario-label" data-en="Demo / Insurance claim">Demo / Schadenmeldung</strong>
+          <button type="button" aria-controls="incident-0" aria-pressed="true"><span data-en="AI outage">KI fällt aus</span></button>
+          <button type="button" aria-controls="incident-1" aria-pressed="false"><span data-en="Access denied">Zugriff fehlt</span></button>
+          <button type="button" aria-controls="incident-2" aria-pressed="false"><span data-en="Faulty update">Fehler nach Update</span></button>
+        </div>
+        <div class="response" aria-live="polite" aria-atomic="true">
+          <ol id="incident-0">
+            <li><h3 data-en="Checks stall">Die Prüfung stockt</h3><p data-en="A claim arrives. The AI takes too long to respond. The system alerts the team and marks the check as pending.">Eine Schadenmeldung ist eingegangen. Die KI antwortet nicht innerhalb der vorgesehenen Zeit. Das System warnt das zuständige Team und markiert die Prüfung als offen.</p></li>
+            <li><h3 data-en="A specialist takes over">Eine Fachperson übernimmt</h3><p data-en="The specialist opens the saved claim and checks the documents. The customer does not need to resubmit anything.">Die Fachperson öffnet die gespeicherte Meldung und prüft die Belege selbst. Die Kundin muss nichts erneut einreichen.</p></li>
+            <li><h3 data-en="Only pending cases resume">Nur offene Fälle weiterbearbeiten</h3><p data-en="Once the AI is back, the team checks the queue against completed cases so the customer does not get a duplicate request.">Sobald die KI wieder läuft, gleicht das Team die Warteliste mit den erledigten Fällen ab. So bekommt die Kundin keine zweite Rückfrage.</p></li>
+          </ol>
+          <ol id="incident-1" hidden>
+            <li><h3 data-en="A restricted claim">Ein fremder Fall</h3><p data-en="An employee opens a link to a claim outside his remit. The system checks his permissions before loading the documents.">Ein Mitarbeiter öffnet einen Link zu einem Fall, für den er keine Berechtigung hat. Das System prüft seine Zugriffsrechte, bevor es die Belege lädt.</p></li>
+            <li><h3 data-en="The file stays closed">Die Akte bleibt geschlossen</h3><p data-en="The employee sees neither the invoice nor an AI summary. The system records who tried to access the file and when.">Der Mitarbeiter sieht weder die Rechnung noch eine KI-Zusammenfassung. Das System hält fest, wann und durch wen der Zugriff versucht wurde.</p></li>
+            <li><h3 data-en="The team checks responsibility">Die Zuständigkeit wird geklärt</h3><p data-en="The case owner checks the assignment. She can route the claim to an authorised colleague without emailing the documents.">Die Fallverantwortliche prüft die Zuordnung. Sie kann den Fall an eine berechtigte Person weitergeben, ohne die Belege per E-Mail zu verschicken.</p></li>
+          </ol>
+          <ol id="incident-2" hidden>
+            <li><h3 data-en="Corrections rise">Mehr Korrekturen als üblich</h3><p data-en="After an update, the AI flags more readable invoices as illegible. The team notices because specialists are correcting more suggestions than usual.">Nach einem Update stuft die KI lesbare Rechnungen häufiger als unlesbar ein. Das fällt auf, weil Fachpersonen mehr Vorschläge als sonst korrigieren.</p></li>
+            <li><h3 data-en="Back to the previous version">Zurück zur bewährten Version</h3><p data-en="The operations team stops the new version and restores the previous one. Specialists review the affected claims before sending any messages.">Das Betriebsteam stoppt die neue Version und schaltet auf die vorherige zurück. Fachpersonen prüfen die betroffenen Fälle vor dem Versand.</p></li>
+            <li><h3 data-en="Keep the example as a test">Den Fehler als Test behalten</h3><p data-en="The team adds a sample invoice that reproduces the problem to its tests. It only releases the fix once that case passes too.">Das Team ergänzt die Tests um eine nachgestellte Rechnung. Erst wenn auch dieser Fall wieder stimmt, gibt es die korrigierte Version frei.</p></li>
+          </ol>
+        </div>
+      </div>
+    </section>
     <section id="projects" class="paper">
       <div class="wrap block">
-        <div class="kicker" data-en="04 / Projects">04 / Projekte</div>
+        <div class="kicker" data-en="05 / Projects">05 / Projekte</div>
         <h2><span data-en="What we’ve">Was daraus</span> <em data-en="built.">entsteht.</em></h2>
         <div class="projects">
           <a class="project" href="./refiniq.html">
@@ -216,7 +248,7 @@
     </section>
     <section id="about">
       <div class="wrap block split">
-        <div><div class="kicker" data-en="05 / About">05 / Über uns</div><h2>aigileworks<span class="accent">.</span></h2></div>
+        <div><div class="kicker" data-en="06 / About">06 / Über uns</div><h2>aigileworks<span class="accent">.</span></h2></div>
         <div>
           <p data-en="Our name brings together AI and agile development. “Works” is the test we apply. Does the result help the people who use it every day?">In aigileworks steckt AI, das englische Kürzel für KI, und «agile» für unsere Arbeitsweise. Das «works» ist unser Prüfstein. Hilft die Lösung den Menschen, die sie täglich nutzen?</p>
           <p data-en="In our Scrum teams, coding often used to take up most of a sprint. AI helps us build a first version sooner. We spend the time we gain before and after coding.">In unseren Scrum-Teams nahm das Programmieren früher oft den grössten Teil eines Sprints ein. Mit KI können wir eine erste Version schneller bauen. Die gewonnene Zeit nutzen wir vor und nach der Umsetzung.</p>
@@ -243,7 +275,7 @@
     </section>
     <section id="contact">
       <div class="wrap block">
-        <div class="kicker" data-en="06 / Contact">06 / Kontakt</div>
+        <div class="kicker" data-en="07 / Contact">07 / Kontakt</div>
         <h2 data-en="Which case do you have in mind?">Welchen Fall haben Sie im Kopf?</h2>
         <p data-en="Tell us in a few sentences where your team loses time. A made-up example is enough. Please leave out customer details.">Beschreiben Sie uns in zwei, drei Sätzen, wo Ihr Team im Alltag Zeit verliert. Ein erfundenes Beispiel reicht. Bitte lassen Sie Kundendaten weg.</p>
         <a href="mailto:hello@aigile.works">hello@aigile.works <svg><use href="#arrow"/></svg></a>

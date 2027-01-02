@@ -161,3 +161,22 @@ updateCycle();
 if (new URLSearchParams(location.search).get('lang') === 'en') {
   document.querySelector('.languages [lang=en]').click();
 }
+
+const incidents = document.querySelectorAll('.choices button');
+let reveal;
+incidents.forEach(button => {
+  button.addEventListener('click', () => {
+    if (button.getAttribute('aria-pressed') === 'true') return;
+    reveal?.revert();
+    incidents.forEach(option => {
+      option.setAttribute('aria-pressed', String(option === button));
+      document.getElementById(option.getAttribute('aria-controls')).hidden = option !== button;
+    });
+    if (!motion.matches) {
+      reveal = animate('.response ol:not([hidden]) li', {
+        y: [8, 0], opacity: [0.4, 1], duration: 300, delay: (_, i) => i * 80,
+        ease: 'outQuad',
+      });
+    }
+  });
+});
